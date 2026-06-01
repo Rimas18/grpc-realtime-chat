@@ -36,13 +36,17 @@ The goal is not to build a production-ready chat system, but to demonstrate how 
 
 ```mermaid
 flowchart TD
-    CLI[CLI Client] -->|gRPC stream| GRPC[gRPC Server :50051]
-    Browser[Browser UI] -->|WebSocket| HTTP[HTTP/WebSocket Server :8080]
+    CLI[CLI Client] <-->|gRPC bidirectional stream| GRPC[gRPC Server :50051]
+
+    Browser[Browser UI] <-->|WebSocket| HTTP[HTTP/WebSocket Server :8080]
     REST[REST Client] -->|Manual REST| HTTP
+
     GatewayClient[REST Client] -->|REST JSON| Gateway[gRPC-Gateway :8090]
-    Gateway -->|gRPC call| GRPC
+    Gateway -->|gRPC unary call| GRPC
+
     GRPC --> Hub[In-memory Hub]
     HTTP --> Hub
+
     Hub --> Rooms[Rooms and Clients]
 ```
 
