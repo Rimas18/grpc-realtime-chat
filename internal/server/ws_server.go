@@ -1,0 +1,113 @@
+package server
+
+import (
+	"log"
+	"net/http"
+	"time"
+
+	"grpc-realtime-chat/pb"
+
+	"github.com/gorilla/websocket"
+)
+
+type WebSocketServer struct {
+	hub *Hub
+}
+
+func NewWebSocketServer(hub *Hub) *WebSocketServer {
+	return &WebSocketServer{
+		hub: hub,
+	}
+}
+
+var upgrader = websocket.Upgrader{
+	CheckOrigin: func(r *http.Request) bool {
+		return true
+	},
+}
+
+func (s *WebSocketServer) RegisterRoutes(mux *http.ServeMux) {
+	mux.HandleFunc("/ws/chat", s.handleChat)
+}
+
+func (s *WebSocketServer) handleChat(w http.ResponseWriter, r *http.Request) {
+	roomID := r.URL.Query().Get("room")
+	userID := r.URL.Query().Get("user")
+
+	if roomID == "" {
+		http.Error(w, "room is required", http.StatusBadRequest)
+		return
+	}
+
+	if userID == "" {
+		http.Error(w, "user is required", http.StatusBadRequest)
+		return
+	}
+
+	conn, err := upgrader.Upgrade(w, r, nil)
+	if err != nil {
+		log.Println("websocket upgrade error:", err)
+		return
+	}
+
+	room := s.hub.GetOrCreateRoom(roomID)
+	client := NewClient(userID)
+
+	room.Join(client)
+
+	joinMsg := &pb.ChatMessage{
+		RoomId:    roomID,
+		UserId:    "system",
+		Text:      userID + " joined the room",
+		Timestamp: time.Now().Unix(),
+		Type:      pb.MessageType_JOIN,
+	}
+
+	room.BroadcastExcept(joinMsg, client)
+
+	go func() {
+		for msg := range client.send {
+			if err := conn.WriteJSON(msg); err != nil {
+				log.Println("websocket write error:", err)
+				return
+			}
+		}
+	}()
+
+	for {
+		var incoming struct {
+			Text string `json:"text"`
+		}
+
+		if err := conn.ReadJSON(&incoming); err != nil {
+			log.Println("websocket read error:", err)
+			break
+		}
+
+		msg := &pb.ChatMessage{
+			RoomId:    roomID,
+			UserId:    userID,
+			Text:      incoming.Text,
+			Timestamp: time.Now().Unix(),
+			Type:      pb.MessageType_MESSAGE,
+		}
+
+		room.Broadcast(msg)
+	}
+
+	room.Leave(client)
+
+	leaveMsg := &pb.ChatMessage{
+		RoomId:    roomID,
+		UserId:    "system",
+		Text:      userID + " left the room",
+		Timestamp: time.Now().Unix(),
+		Type:      pb.MessageType_LEAVE,
+	}
+
+	room.BroadcastExcept(leaveMsg, client)
+
+	if err := conn.Close(); err != nil {
+		log.Println("websocket close error:", err)
+	}
+}

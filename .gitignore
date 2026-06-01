@@ -1,0 +1,15 @@
+# IDE
+.idea/
+.vscode/
+
+# Build files
+*.exe
+*.out
+
+# Logs and env
+*.log
+.env
+
+# OS files
+.DS_Store
+Thumbs.db

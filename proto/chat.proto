@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package chat;
+
+option go_package = "grpc-realtime-chat/pb";
+
+import "google/api/annotations.proto";
+
+service ChatService {
+  rpc Chat(stream ChatMessage) returns (stream ChatMessage);
+
+  rpc ListRooms(ListRoomsRequest) returns (ListRoomsResponse) {
+    option (google.api.http) = {
+      get: "/gateway/rooms"
+    };
+  }
+
+  rpc ListUsers(ListUsersRequest) returns (ListUsersResponse) {
+    option (google.api.http) = {
+      get: "/gateway/rooms/{room_id}/users"
+    };
+  }
+}
+
+enum MessageType {
+  MESSAGE_TYPE_UNSPECIFIED = 0;
+  JOIN = 1;
+  MESSAGE = 2;
+  LEAVE = 3;
+}
+
+message ChatMessage {
+  string room_id = 1;
+  string user_id = 2;
+  string text = 3;
+  int64 timestamp = 4;
+  MessageType type = 5;
+}
+
+message ListRoomsRequest {}
+
+message ListRoomsResponse {
+  repeated string room_ids = 1;
+}
+
+message ListUsersRequest {
+  string room_id = 1;
+}
+
+message ListUsersResponse {
+  repeated string user_ids = 1;
+}
