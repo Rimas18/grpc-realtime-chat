@@ -10,165 +10,203 @@
 
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #d9fdd3, #e7f0ff);
             height: 100vh;
+            font-family: Inter, Arial, sans-serif;
+            background: #0f172a;
             display: flex;
             justify-content: center;
             align-items: center;
+            color: #111827;
         }
 
         .app {
-            width: 1000px;
-            height: 650px;
-            background: #ffffff;
-            border-radius: 16px;
+            width: 1120px;
+            height: 720px;
+            background: #f8fafc;
+            border-radius: 22px;
             overflow: hidden;
             display: flex;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 32px 90px rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .sidebar {
-            width: 300px;
-            background: #f0f2f5;
-            border-right: 1px solid #ddd;
+            width: 330px;
+            background: #111827;
+            color: white;
             display: flex;
             flex-direction: column;
         }
 
         .sidebar-header {
-            background: #075e54;
-            color: white;
-            padding: 20px;
+            padding: 28px 26px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .sidebar-header h2 {
             margin: 0;
-            font-size: 22px;
+            font-size: 25px;
+            letter-spacing: -0.4px;
         }
 
         .sidebar-header p {
-            margin: 6px 0 0;
-            font-size: 13px;
-            opacity: 0.85;
+            margin: 8px 0 0;
+            color: #9ca3af;
+            font-size: 14px;
         }
 
         .form {
-            padding: 18px;
+            padding: 24px 26px;
         }
 
         label {
             display: block;
+            color: #cbd5e1;
             font-size: 13px;
-            color: #555;
-            margin-bottom: 6px;
-            margin-top: 12px;
+            margin-bottom: 8px;
+            margin-top: 16px;
         }
 
         input {
             width: 100%;
-            border: none;
-            border-radius: 10px;
-            padding: 12px;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 13px 14px;
             outline: none;
-            font-size: 14px;
-            background: white;
+            font-size: 15px;
+            background: #1f2937;
+            color: #f9fafb;
+        }
+
+        input::placeholder {
+            color: #6b7280;
+        }
+
+        input:focus {
+            border-color: #38bdf8;
         }
 
         .button-row {
             display: flex;
-            gap: 8px;
-            margin-top: 16px;
+            gap: 10px;
+            margin-top: 20px;
         }
 
         button {
             border: none;
-            border-radius: 10px;
-            padding: 11px 14px;
+            border-radius: 12px;
+            padding: 12px 14px;
             cursor: pointer;
-            font-weight: bold;
+            font-weight: 700;
+            font-size: 14px;
         }
 
         .connect-btn {
             flex: 1;
-            background: #25d366;
+            background: #0ea5e9;
             color: white;
         }
 
         .disconnect-btn {
             flex: 1;
-            background: #e74c3c;
-            color: white;
+            background: #374151;
+            color: #f9fafb;
+        }
+
+        .connect-btn:hover {
+            background: #0284c7;
+        }
+
+        .disconnect-btn:hover {
+            background: #4b5563;
         }
 
         .status-box {
-            margin: 18px;
+            margin: 0 26px;
             padding: 14px;
-            border-radius: 12px;
-            background: white;
-            color: #555;
+            border-radius: 14px;
+            background: #1f2937;
+            color: #cbd5e1;
             font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .status-dot {
-            display: inline-block;
             width: 9px;
             height: 9px;
             border-radius: 50%;
-            background: #999;
-            margin-right: 6px;
+            background: #6b7280;
         }
 
         .status-dot.online {
-            background: #25d366;
+            background: #22c55e;
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.15);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 22px 26px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.5;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .chat {
             flex: 1;
             display: flex;
             flex-direction: column;
-            background: #efeae2;
+            background: #eef2f7;
         }
 
         .chat-header {
-            height: 70px;
-            background: #075e54;
-            color: white;
+            height: 82px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
             display: flex;
             align-items: center;
-            padding: 0 22px;
+            padding: 0 28px;
         }
 
         .avatar {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            background: #25d366;
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #0ea5e9, #22c55e);
             display: flex;
             justify-content: center;
             align-items: center;
             font-weight: bold;
-            margin-right: 12px;
+            color: white;
+            margin-right: 14px;
+            font-size: 20px;
         }
 
         .chat-title {
-            font-size: 18px;
-            font-weight: bold;
+            font-size: 20px;
+            font-weight: 800;
+            color: #111827;
         }
 
         .chat-subtitle {
-            font-size: 13px;
-            opacity: 0.85;
+            font-size: 14px;
+            color: #6b7280;
             margin-top: 3px;
         }
 
         #messages {
             flex: 1;
-            padding: 22px;
+            padding: 28px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 10px;
+            background:
+                    radial-gradient(circle at top left, rgba(14, 165, 233, 0.08), transparent 26%),
+                    radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.08), transparent 28%),
+                    #eef2f7;
         }
 
         .message-row {
@@ -184,73 +222,91 @@
         }
 
         .bubble {
-            max-width: 65%;
-            padding: 10px 12px;
-            border-radius: 12px;
+            max-width: 68%;
+            padding: 11px 13px;
+            border-radius: 16px;
             font-size: 14px;
-            line-height: 1.4;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+            line-height: 1.45;
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
         }
 
         .bubble.me {
-            background: #dcf8c6;
-            border-top-right-radius: 2px;
+            background: #dbeafe;
+            border: 1px solid #bfdbfe;
+            border-bottom-right-radius: 4px;
         }
 
         .bubble.other {
             background: white;
-            border-top-left-radius: 2px;
+            border: 1px solid #e5e7eb;
+            border-bottom-left-radius: 4px;
         }
 
         .sender {
             font-size: 12px;
-            font-weight: bold;
-            color: #075e54;
-            margin-bottom: 4px;
+            font-weight: 800;
+            color: #0369a1;
+            margin-bottom: 5px;
+        }
+
+        .bubble.other .sender {
+            color: #047857;
         }
 
         .time {
             font-size: 11px;
-            color: #777;
+            color: #6b7280;
             text-align: right;
-            margin-top: 4px;
+            margin-top: 5px;
         }
 
         .system-message {
             align-self: center;
-            background: rgba(255, 255, 255, 0.75);
-            color: #666;
-            padding: 6px 12px;
-            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #64748b;
+            padding: 7px 13px;
+            border-radius: 999px;
             font-size: 12px;
-            margin: 4px 0;
+            border: 1px solid #e5e7eb;
         }
 
         .message-input-area {
-            min-height: 70px;
-            background: #f0f2f5;
+            min-height: 84px;
+            background: white;
+            border-top: 1px solid #e5e7eb;
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 12px 18px;
+            gap: 12px;
+            padding: 16px 24px;
         }
 
         #messageInput {
             flex: 1;
-            border-radius: 22px;
-            padding: 13px 16px;
+            background: #f8fafc;
+            color: #111827;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            padding: 15px 18px;
+        }
+
+        #messageInput:focus {
+            border-color: #0ea5e9;
         }
 
         .send-btn {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: #25d366;
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            background: #0ea5e9;
             color: white;
             font-size: 18px;
         }
 
-        @media (max-width: 800px) {
+        .send-btn:hover {
+            background: #0284c7;
+        }
+
+        @media (max-width: 900px) {
             .app {
                 width: 100%;
                 height: 100vh;
@@ -258,11 +314,11 @@
             }
 
             .sidebar {
-                width: 250px;
+                width: 290px;
             }
 
             .bubble {
-                max-width: 80%;
+                max-width: 82%;
             }
         }
     </style>
@@ -292,11 +348,17 @@
             <span id="statusDot" class="status-dot"></span>
             <span id="status">Disconnected</span>
         </div>
+
+        <div class="sidebar-footer">
+            gRPC streaming for CLI clients<br>
+            WebSocket support for browser clients<br>
+            REST + gRPC-Gateway helper APIs
+        </div>
     </div>
 
     <div class="chat">
         <div class="chat-header">
-            <div class="avatar">💬</div>
+            <div class="avatar">↔</div>
             <div>
                 <div class="chat-title" id="chatTitle">No room selected</div>
                 <div class="chat-subtitle" id="chatSubtitle">Connect to start chatting</div>
@@ -334,7 +396,8 @@
         currentUser = user;
         currentRoom = room;
 
-        const url = `ws://localhost:8080/ws/chat?room=${encodeURIComponent(room)}&user=${encodeURIComponent(user)}`;
+        const protocol = window.location.protocol === "https:" ? "wss" : "ws";
+        const url = `${protocol}://${window.location.host}/ws/chat?room=${encodeURIComponent(room)}&user=${encodeURIComponent(user)}`;
 
         socket = new WebSocket(url);
 
