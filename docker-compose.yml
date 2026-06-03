@@ -1,0 +1,11 @@
+services:
+  grpc-realtime-chat:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: grpc-realtime-chat
+    ports:
+      - "8080:8080"
+      - "50051:50051"
+      - "8091:8090"
+    restart: unless-stopped
