@@ -237,3 +237,16 @@ This project was built to practice:
 - Go goroutines and channels
 - Basic graceful shutdown
 - Simple real-time backend architecture
+
+## Docker
+
+Build and run with Docker:
+
+```bash
+docker build -t grpc-realtime-chat .
+docker run --rm -p 8080:8080 -p 50051:50051 -p 8090:8090 grpc-realtime-chat
+```
+
+Or use Docker Compose:
+
+docker compose up --build
