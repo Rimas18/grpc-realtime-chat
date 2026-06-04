@@ -1,0 +1,9 @@
+services:
+  grpc-realtime-chat:
+    image: rimas18/grpc-realtime-chat:latest
+    container_name: grpc-realtime-chat
+    ports:
+      - "8080:8080"
+      - "50051:50051"
+      - "8091:8090"
+    restart: unless-stopped
