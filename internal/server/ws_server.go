@@ -54,6 +54,7 @@ func (s *WebSocketServer) handleChat(w http.ResponseWriter, r *http.Request) {
 	client := NewClient(userID)
 
 	room.Join(client)
+	log.Printf("websocket user joined: room=%s user=%s\n", roomID, userID)
 
 	joinMsg := &pb.ChatMessage{
 		RoomId:    roomID,
@@ -92,10 +93,16 @@ func (s *WebSocketServer) handleChat(w http.ResponseWriter, r *http.Request) {
 			Type:      pb.MessageType_MESSAGE,
 		}
 
+		log.Printf("websocket message received: room=%s user=%s text=%s\n",
+			roomID,
+			userID,
+			incoming.Text,
+		)
 		room.Broadcast(msg)
 	}
 
 	room.Leave(client)
+	log.Printf("websocket user left: room=%s user=%s\n", roomID, userID)
 
 	leaveMsg := &pb.ChatMessage{
 		RoomId:    roomID,
