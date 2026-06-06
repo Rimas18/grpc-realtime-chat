@@ -53,11 +53,31 @@ func (h *Hub) GetOrCreateRoom(roomID string) *Room {
 	return room
 }
 
-func (r *Room) Join(client *Client) {
+func (r *Room) HasUser(userID string) bool {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+
+	for client := range r.clients {
+		if client.userID == userID {
+			return true
+		}
+	}
+
+	return false
+}
+
+func (r *Room) JoinIfUsernameAvailable(client *Client) bool {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 
+	for existingClient := range r.clients {
+		if existingClient.userID == client.userID {
+			return false
+		}
+	}
+
 	r.clients[client] = true
+	return true
 }
 
 func (r *Room) Leave(client *Client) {

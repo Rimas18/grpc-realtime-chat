@@ -15,7 +15,9 @@ import (
 	pb "grpc-realtime-chat/pb"
 
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials/insecure"
+	"google.golang.org/grpc/status"
 )
 
 func main() {
@@ -122,8 +124,14 @@ func main() {
 		for {
 			msg, err := stream.Recv()
 			if err != nil {
+				st, ok := status.FromError(err)
+				if ok && st.Code() == codes.AlreadyExists {
+					log.Println("join failed:", st.Message())
+					os.Exit(1)
+				}
+
 				log.Println("receive error:", err)
-				return
+				os.Exit(1)
 			}
 
 			fmt.Printf("\n[%s]: %s\n> ", msg.UserId, msg.Text)

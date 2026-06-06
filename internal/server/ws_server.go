@@ -53,7 +53,22 @@ func (s *WebSocketServer) handleChat(w http.ResponseWriter, r *http.Request) {
 	room := s.hub.GetOrCreateRoom(roomID)
 	client := NewClient(userID)
 
-	room.Join(client)
+	if ok := room.JoinIfUsernameAvailable(client); !ok {
+		log.Printf("websocket duplicate username: room=%s user=%s\n", roomID, userID)
+
+		_ = conn.WriteJSON(map[string]string{
+			"type":    "error",
+			"message": "Username is already used in this room. Please choose another username.",
+		})
+
+		_ = conn.WriteMessage(
+			websocket.CloseMessage,
+			websocket.FormatCloseMessage(websocket.ClosePolicyViolation, "username already exists"),
+		)
+
+		_ = conn.Close()
+		return
+	}
 	log.Printf("websocket user joined: room=%s user=%s\n", roomID, userID)
 
 	joinMsg := &pb.ChatMessage{

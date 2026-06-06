@@ -2,6 +2,8 @@ package server
 
 import (
 	"context"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"io"
 	"log"
 	"time"
@@ -40,10 +42,20 @@ func (s *ChatServer) Chat(stream pb.ChatService_ChatServer) error {
 	roomID := firstMsg.RoomId
 	userID := firstMsg.UserId
 
-	client := NewClient(userID)
 	room := s.hub.GetOrCreateRoom(roomID)
+	client := NewClient(userID)
 
-	room.Join(client)
+	if ok := room.JoinIfUsernameAvailable(client); !ok {
+		log.Printf("duplicate username: room=%s user=%s\n", roomID, userID)
+
+		return status.Errorf(
+			codes.AlreadyExists,
+			"username %q is already used in room %q",
+			userID,
+			roomID,
+		)
+	}
+
 	defer func() {
 		room.Leave(client)
 
@@ -93,16 +105,6 @@ func (s *ChatServer) Chat(stream pb.ChatService_ChatServer) error {
 		}
 		if msg.Type == pb.MessageType_LEAVE {
 			log.Printf("user left: room=%s user=%s\n", roomID, userID)
-
-			leaveSystemMsg := &pb.ChatMessage{
-				RoomId:    roomID,
-				UserId:    "system",
-				Text:      userID + " left the room",
-				Timestamp: time.Now().Unix(),
-				Type:      pb.MessageType_MESSAGE,
-			}
-
-			room.BroadcastExcept(leaveSystemMsg, client)
 			return nil
 		}
 		if msg.Type != pb.MessageType_MESSAGE {

@@ -453,7 +453,7 @@
             <input id="roomInput" value="general">
 
             <label>User</label>
-            <input id="userInput" value="samir">
+            <input id="userInput" placeholder="Enter your username" autocomplete="off">
 
             <button id="connectBtn" class="connect-btn" onclick="connect()">Connect</button>
             <button id="leaveBtn" class="disconnect-btn" onclick="disconnect()">Leave</button>
@@ -501,8 +501,13 @@
         const room = document.getElementById("roomInput").value.trim();
         const user = document.getElementById("userInput").value.trim();
 
-        if (!room || !user) {
-            alert("Room and user are required");
+        if (!room) {
+            alert("Room is required");
+            return;
+        }
+
+        if (!user) {
+            alert("Username is required");
             return;
         }
 
@@ -536,14 +541,17 @@
 
             document.getElementById("chatTitle").innerText = room;
             document.getElementById("chatSubtitle").innerText = `You are chatting as ${user}`;
-
-            addSystemMessage("You joined the room");
         };
 
         socket.onmessage = function (event) {
             if (socket !== activeSocket) return;
 
             const msg = JSON.parse(event.data);
+            if (msg.type === "error") {
+                shouldReconnect = false;
+                addSystemMessage(msg.message || "Connection failed");
+                return;
+            }
 
             const user = msg.user_id || msg.userId;
             const text = msg.text;
@@ -562,12 +570,17 @@
             addSystemMessage("WebSocket error");
         };
 
-        socket.onclose = function () {
+        socket.onclose = function (event) {
             if (socket !== activeSocket) return;
 
             setStatus(false, "Disconnected");
             setConnectButtonState(false);
-            addSystemMessage("Connection closed");
+
+            if (event.reason) {
+                addSystemMessage(`Connection closed: ${event.reason}`);
+            } else {
+                addSystemMessage("Connection closed");
+            }
 
             socket = null;
 
