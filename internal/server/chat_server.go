@@ -52,7 +52,7 @@ func (s *ChatServer) Chat(stream pb.ChatService_ChatServer) error {
 			UserId:    "system",
 			Text:      userID + " left the room",
 			Timestamp: time.Now().Unix(),
-			Type:      pb.MessageType_MESSAGE,
+			Type:      pb.MessageType_LEAVE,
 		}
 
 		room.BroadcastExcept(leaveSystemMsg, client)
@@ -65,7 +65,7 @@ func (s *ChatServer) Chat(stream pb.ChatService_ChatServer) error {
 		UserId:    "system",
 		Text:      userID + " joined the room",
 		Timestamp: time.Now().Unix(),
-		Type:      pb.MessageType_MESSAGE,
+		Type:      pb.MessageType_JOIN,
 	}
 
 	room.BroadcastExcept(joinSystemMsg, client)
